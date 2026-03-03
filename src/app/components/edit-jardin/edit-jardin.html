@@ -1,0 +1,23 @@
+<h2>Modifier Jardin</h2>
+
+<form [formGroup]="jardinForm" (ngSubmit)="onSubmit()">
+
+  <label>ID:</label>
+  <input type="text" formControlName="id" disabled>
+
+  <label>Adresse:</label>
+  <input type="text" formControlName="adresse">
+
+  <label>Surface:</label>
+  <input type="number" formControlName="surface">
+
+  <label>Date Entretien:</label>
+  <input type="date" formControlName="dateEntretien">
+
+  <label>
+    <input type="checkbox" formControlName="statut">
+    Disponible
+  </label>
+
+  <button type="submit">Modifier</button>
+</form>

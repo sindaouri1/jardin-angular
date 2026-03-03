@@ -1,0 +1,46 @@
+<!-- add-jardin.component.html -->
+<h2>Ajouter un Jardin</h2>
+
+<form [formGroup]="jardinForm" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label>ID :</label>
+    <input type="text" formControlName="id">
+    <div *ngIf="jardinForm.get('id')?.invalid && jardinForm.get('id')?.touched">
+      L'ID est obligatoire
+    </div>
+  </div>
+
+  <div>
+    <label>Adresse :</label>
+    <input type="text" formControlName="adresse">
+    <div *ngIf="jardinForm.get('adresse')?.invalid && jardinForm.get('adresse')?.touched">
+      L'adresse doit avoir au moins 5 caractères
+    </div>
+  </div>
+
+  <div>
+    <label>Surface :</label>
+    <input type="number" formControlName="surface">
+    <div *ngIf="jardinForm.get('surface')?.invalid && jardinForm.get('surface')?.touched">
+      La surface doit être au moins 50
+    </div>
+  </div>
+
+  <div>
+    <label>Date d'entretien :</label>
+    <input type="date" formControlName="dateEntretien">
+    <div *ngIf="jardinForm.get('dateEntretien')?.invalid && jardinForm.get('dateEntretien')?.touched">
+      La date d'entretien est obligatoire
+    </div>
+  </div>
+
+  <div>
+    <label>
+      <input type="checkbox" formControlName="statut">
+      Disponible
+    </label>
+  </div>
+
+  <button type="submit">Ajouter</button>
+</form>

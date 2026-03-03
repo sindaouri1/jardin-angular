@@ -1,0 +1,26 @@
+<h2>Liste des Jardins</h2>
+
+<button routerLink="/add">Ajouter Jardin</button>
+
+<table border="1" cellspacing="0" cellpadding="5">
+  <tr>
+    <th>ID</th>
+    <th>Adresse</th>
+    <th>Surface</th>
+    <th>Date Entretien</th>
+    <th>Statut</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let j of jardins">
+    <td>{{ j.id }}</td>
+    <td>{{ j.adresse }}</td>
+    <td>{{ j.surface }}</td>
+    <td>{{ j.dateEntretien | date:'shortDate' }}</td>
+    <td>{{ j.statut ? 'Disponible' : 'Indisponible' }}</td>
+    <td>
+      <button (click)="editJardin(j.id)">Modifier</button>
+      <button (click)="deleteJardin(j.id)">Supprimer</button>
+    </td>
+  </tr>
+</table>
